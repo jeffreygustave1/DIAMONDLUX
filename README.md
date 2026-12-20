@@ -10,7 +10,8 @@ DiamondLux is a responsive fashion storefront deployed on Cloudflare Pages at ht
 - Shopping bag persisted in the visitor's browser; orders stored in D1.
 - Stripe-hosted Checkout for one-time card payments, with cash on delivery retained as an alternative.
 - Stripe webhook endpoint: `POST /api/stripe-webhook`.
-- Private order dashboard: `/admin.html`.
+- Private order and inventory dashboard: `/admin.html`.
+- Public availability endpoint: `GET /api/catalog`.
 
 ## Payments
 
@@ -45,13 +46,14 @@ Its signing secret is stored in Cloudflare as `STRIPE_WEBHOOK_SECRET`. Never put
 - Hosted Stripe card checkout integration is present but explicitly disabled unless the `CARD_CHECKOUT_ENABLED=true` Cloudflare environment variable is intentionally enabled and the Stripe secret is configured. It remains paused by default.
 - Cash-on-delivery order intake.
 - Customer order tracking.
-- Private order dashboard at `/admin.html`.
+- Private order dashboard at `/admin.html`, including product stock counts and availability controls.
+- Product availability appears on storefront cards. Confirmed quantities are checked at checkout, and D1 triggers decrement tracked stock atomically to prevent overselling.
 
 ## Launch limitations
 
 - Displayed prices are starter prices and must be approved before taking real orders.
 - Product photographs are representative Pexels stock photos, not verified photos of DiamondLux inventory. Final product photography and actual stock must be supplied or approved.
-- No inventory synchronization, customer accounts, automated email receipts, or shipping-label integration yet.
+- Inventory is manually managed in the private order desk. Products start with untracked stock until the owner enters verified quantities; blank stock means untracked, zero means sold out. Automatic supplier synchronization, customer accounts, automated email receipts, and shipping-label integration are not included.
 - Card checkout remains disabled by default. Do not enable it or advertise card payments until the merchant configuration, approved catalog, and payment/refund flow have been reviewed.
 
 ## Deployment
