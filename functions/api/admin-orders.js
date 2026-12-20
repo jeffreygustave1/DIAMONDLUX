@@ -29,6 +29,9 @@ export async function onRequestPatch({request,env}){
     const validOrder=["received","confirmed","processing","shipped","delivered","cancelled"];
     const validPayment=["pending","paid","failed","refunded"];
     if(!/^DL-[A-F0-9]{10}$/.test(id)||!validOrder.includes(orderStatus)||!validPayment.includes(paymentStatus)) return reply({error:"Invalid order update."},400);
+    const current=await env.DB.prepare("SELECT order_status FROM orders WHERE id=?").bind(id).first();
+    if(!current) return reply({error:"Order not found."},404);
+    if(current.order_status==="cancelled"&&orderStatus!=="cancelled") return reply({error:"Cancelled orders cannot be reopened. Create a new order instead."},409);
     const result=await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=? WHERE id=?").bind(orderStatus,paymentStatus,id).run();
     if(!result.meta?.changes) return reply({error:"Order not found."},404);
     return reply({ok:true,id,orderStatus,paymentStatus});
