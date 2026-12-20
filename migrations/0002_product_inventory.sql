@@ -16,6 +16,14 @@ INSERT INTO product_inventory (product_id, product_name, stock_quantity, is_acti
   ('eyewear', 'Aviator Eyewear', NULL, 1, datetime('now'))
 ON CONFLICT(product_id) DO NOTHING;
 
+CREATE TABLE IF NOT EXISTS order_inventory (
+  order_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK (quantity > 0),
+  restocked INTEGER NOT NULL DEFAULT 0 CHECK (restocked IN (0,1)),
+  PRIMARY KEY (order_id, product_id)
+);
+
 -- This trigger is the final guard against overselling if two orders arrive together.
 CREATE TRIGGER IF NOT EXISTS orders_inventory_guard
 BEFORE INSERT ON orders
@@ -39,6 +47,14 @@ END;
 CREATE TRIGGER IF NOT EXISTS orders_inventory_decrement
 AFTER INSERT ON orders
 BEGIN
+  INSERT INTO order_inventory (order_id,product_id,quantity)
+  SELECT NEW.id, json_extract(value, '$.id'),
+         SUM(CAST(json_extract(value, '$.quantity') AS INTEGER))
+  FROM json_each(NEW.items_json)
+  JOIN product_inventory ON product_inventory.product_id=json_extract(value, '$.id')
+  WHERE product_inventory.stock_quantity IS NOT NULL
+  GROUP BY json_extract(value, '$.id');
+
   UPDATE product_inventory
   SET stock_quantity = stock_quantity - (
     SELECT SUM(CAST(json_extract(value, '$.quantity') AS INTEGER))
@@ -48,4 +64,22 @@ BEGIN
   updated_at = datetime('now')
   WHERE stock_quantity IS NOT NULL
     AND product_id IN (SELECT json_extract(value, '$.id') FROM json_each(NEW.items_json));
+END;
+
+-- Return only the units that were actually deducted when an order is cancelled.
+-- The restocked flag prevents repeated cancellation updates from adding stock twice.
+CREATE TRIGGER IF NOT EXISTS orders_cancel_inventory_restock
+AFTER UPDATE OF order_status ON orders
+WHEN NEW.order_status='cancelled' AND OLD.order_status<>'cancelled'
+BEGIN
+  UPDATE product_inventory
+  SET stock_quantity = stock_quantity + (
+    SELECT quantity FROM order_inventory
+    WHERE order_id=NEW.id AND product_id=product_inventory.product_id AND restocked=0
+  ),
+  updated_at = datetime('now')
+  WHERE stock_quantity IS NOT NULL
+    AND product_id IN (SELECT product_id FROM order_inventory WHERE order_id=NEW.id AND restocked=0);
+
+  UPDATE order_inventory SET restocked=1 WHERE order_id=NEW.id AND restocked=0;
 END;
