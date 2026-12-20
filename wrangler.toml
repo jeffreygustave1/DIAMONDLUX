@@ -1,0 +1,8 @@
+name = "diamondlux"
+compatibility_date = "2026-12-20"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "diamondlux-orders"
+database_id = "81483870-4d7b-41c2-831d-c99e0c52853d"
