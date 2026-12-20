@@ -47,7 +47,7 @@ Its signing secret is stored in Cloudflare as `STRIPE_WEBHOOK_SECRET`. Never put
 - Cash-on-delivery order intake.
 - Customer order tracking.
 - Private order dashboard at `/admin.html`, including product stock counts and availability controls.
-- Product availability appears on storefront cards. Confirmed quantities are checked at checkout, and D1 triggers decrement tracked stock atomically to prevent overselling.
+- Product availability appears on storefront cards. Confirmed quantities are checked at checkout, and D1 triggers decrement tracked stock atomically to prevent overselling. Cancelling an order restores only the quantities deducted for that order, once; cancelled orders cannot be reopened.
 
 ## Launch limitations
 
