@@ -1,8 +1,8 @@
 const CATALOG = {
   suit: { name:"Signature Suit", price:24900, sizes:["S","M","L"] },
-  shirt: { name:"Office Shirt", price:4900, sizes:["S","M","L","XL"] },
-  shoes: { name:"Dress Shoes", price:9900, sizes:["7","8","9","10","11","12"] },
-  shorts: { name:"Women's Legging Shorts", price:2900, sizes:["XS","S","M","L","XL"] },
+  shirt: { name:"Office Shirt", price:4900, sizes:["S","M","L"] },
+  shoes: { name:"Smart & Church Shoes", price:9900, sizes:["7","8","9","10","11","12"] },
+  shorts: { name:"Women's Legging Shorts", price:2900, sizes:["S","M","L"] },
   eyewear: { name:"Aviator Eyewear", price:5900, sizes:["One size"] }
 };
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
