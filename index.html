@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8f5"><title>DiamondLux | The Art of Refined Style</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8f5;color:#241c1b;font-family:Arial,sans-serif}header{padding:24px 7vw;border-bottom:1px solid #eadbd4;color:#a87569;letter-spacing:.25em}header small{display:block;font-size:9px;letter-spacing:.3em;margin-top:5px}main{padding:12vh 9vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.eyebrow{letter-spacing:.3em;color:#a87569;font-size:11px}h1{font:400 clamp(48px,7vw,84px)/1 Georgia,serif;margin:.35em 0}p{line-height:1.8;color:#857773;max-width:460px}.art{height:350px;background:linear-gradient(145deg,#f8efeb,#d6b7ac 55%,#f4e8e2);display:grid;place-items:center;font:italic 140px Georgia;color:#9c7268}.btn{display:inline-block;padding:15px 24px;background:#a87569;color:white;text-decoration:none;letter-spacing:.15em;font-size:11px;margin-top:15px}section{padding:55px 7vw;text-align:center}h2{font:400 40px Georgia,serif}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}.card{background:white;border:1px solid #eadbd4;padding:20px}.card b{font:21px Georgia,serif}.card p{font-size:13px}.card button{background:#a87569;color:white;border:0;padding:10px 15px;cursor:pointer}.card button:hover,.btn:hover{background:#875c52}.bag{margin:28px auto 0;padding:14px 18px;border:1px solid #eadbd4;background:#fff;max-width:420px;color:#6f5b55}footer{text-align:center;padding:28px;color:#a87569;font-size:10px;letter-spacing:.2em;border-top:1px solid #eadbd4}@media(max-width:700px){main{grid-template-columns:1fr;padding:9vh 8vw}.art{height:220px}.products{grid-template-columns:1fr 1fr}}@media(max-width:420px){.products{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header>DIAMONDLUX<small>THE ART OF REFINED STYLE</small></header>
+<main><div><div class="eyebrow">A CONSIDERED WARDROBE</div><h1>Quiet luxury.<br>Lasting presence.</h1><p>Elevated essentials for the moments that matter. Tailored silhouettes, thoughtful details, and a polished finish from workdays to special occasions.</p><a class="btn" href="#collection">EXPLORE THE COLLECTION</a></div><div class="art" aria-label="DiamondLux monogram">D</div></main>
+<section id="collection"><div class="eyebrow">THE COLLECTION</div><h2>Pieces with presence</h2><div class="products">
+<article class="card"><b>Signature Suit</b><p>Refined tailoring. Sizes Small, Medium and Large only.</p><button data-product="Signature Suit">Add to bag</button></article>
+<article class="card"><b>Office Shirt</b><p>Crisp, versatile essentials for a polished day.</p><button data-product="Office Shirt">Add to bag</button></article>
+<article class="card"><b>Dress Shoes</b><p>Smart, occasion-ready footwear with timeless character.</p><button data-product="Dress Shoes">Add to bag</button></article>
+<article class="card"><b>Women's Legging Shorts</b><p>Comfort-led everyday essentials.</p><button data-product="Women's Legging Shorts">Add to bag</button></article>
+<article class="card"><b>Aviator Eyewear</b><p>A classic frame with a modern edge.</p><button data-product="Aviator Eyewear">Add to bag</button></article>
+</div><p class="bag" id="bag" aria-live="polite">Your bag is empty.</p></section>
+<footer>DIAMONDLUX · THE ART OF REFINED STYLE</footer>
+<script>
+const bag=[];document.querySelectorAll("[data-product]").forEach(button=>button.addEventListener("click",()=>{bag.push(button.dataset.product);document.getElementById("bag").textContent="Your bag: "+bag.length+" item(s) · "+bag.join(", ")}));
+</script></body></html>
