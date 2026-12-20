@@ -1,7 +1,7 @@
 const CATALOG = {
   suit:{name:"Signature Suit",price:24900,sizes:["S","M","L"]},
   shirt:{name:"Office Shirt",price:4900,sizes:["S","M","L"]},
-  shoes:{name:"Dress Shoes",price:9900,sizes:["7","8","9","10","11","12"]},
+  shoes:{name:"Smart & Church Shoes",price:9900,sizes:["7","8","9","10","11","12"]},
   shorts:{name:"Women's Legging Shorts",price:2900,sizes:["S","M","L"]},
   eyewear:{name:"Aviator Eyewear",price:5900,sizes:["One size"]}
 };
