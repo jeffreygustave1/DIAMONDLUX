@@ -26,7 +26,8 @@ The Stripe integration was prepared for the existing **DIAMOND LOUNGE** Stripe m
 
 Card payments remain paused. Do not enable them until the merchant configuration, catalog prices, inventory, and a real payment/refund flow have been reviewed. If card checkout is explicitly approved later, configure both the `CARD_CHECKOUT_ENABLED=true` variable and the secret below in the Cloudflare Pages project `diamondlux`:
 
-- Variable: `CARD_CHECKOUT_ENABLED=true`\n- Name: `STRIPE_SECRET_KEY`
+- Variable: `CARD_CHECKOUT_ENABLED=true`
+- Name: `STRIPE_SECRET_KEY`
 - Type: Secret
 - Value: a live restricted secret key from the DIAMOND LOUNGE Stripe account with permission to create and retrieve Checkout Sessions.
 
