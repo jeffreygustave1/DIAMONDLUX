@@ -38,7 +38,7 @@ Its signing secret is stored in Cloudflare as `STRIPE_WEBHOOK_SECRET`. Never put
 
 ## Current features
 
-- Responsive storefront with five product cards, collection filters, sizes, and representative photography.
+- Responsive storefront with five product cards, collection filters, and representative photography. Clothing sizes are limited to Small, Medium, and Large; footwear uses shoe sizing and eyewear is one size.
 - Persistent shopping bag with quantity controls and server-calculated subtotal/shipping.
 - Checkout form with customer and delivery details.
 - Secure hosted Stripe card checkout (pending the `STRIPE_SECRET_KEY` secret).
