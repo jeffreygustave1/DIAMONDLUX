@@ -14,7 +14,7 @@ DiamondLux is a responsive fashion storefront deployed on Cloudflare Pages at ht
 
 ## Payments
 
-The Stripe integration is configured for the existing **DIAMOND LOUNGE** Stripe merchant account in live mode.
+The Stripe integration was prepared for the existing **DIAMOND LOUNGE** Stripe merchant account in live mode, but checkout is now code-gated off by default.
 
 - `POST /api/card-checkout` validates the catalog, stores an idempotent order, and creates a hosted Checkout Session.
 - `GET /api/order-confirmation` verifies the Checkout Session with Stripe before showing the customer a paid/pending state.
@@ -24,9 +24,9 @@ The Stripe integration is configured for the existing **DIAMOND LOUNGE** Stripe 
 
 ### Required Cloudflare secret
 
-Before card payments can run, add this secret to the Cloudflare Pages project `diamondlux` in both Production and Preview environments:
+Card payments remain paused. Do not enable them until the merchant configuration, catalog prices, inventory, and a real payment/refund flow have been reviewed. If card checkout is explicitly approved later, configure both the `CARD_CHECKOUT_ENABLED=true` variable and the secret below in the Cloudflare Pages project `diamondlux`:
 
-- Name: `STRIPE_SECRET_KEY`
+- Variable: `CARD_CHECKOUT_ENABLED=true`\n- Name: `STRIPE_SECRET_KEY`
 - Type: Secret
 - Value: a live restricted secret key from the DIAMOND LOUNGE Stripe account with permission to create and retrieve Checkout Sessions.
 
@@ -41,7 +41,7 @@ Its signing secret is stored in Cloudflare as `STRIPE_WEBHOOK_SECRET`. Never put
 - Responsive storefront with five product cards, collection filters, and representative photography. Clothing sizes are limited to Small, Medium, and Large; footwear uses shoe sizing and eyewear is one size.
 - Persistent shopping bag with quantity controls and server-calculated subtotal/shipping.
 - Checkout form with customer and delivery details.
-- Secure hosted Stripe card checkout (pending the `STRIPE_SECRET_KEY` secret).
+- Hosted Stripe card checkout integration is present but explicitly disabled unless the `CARD_CHECKOUT_ENABLED=true` Cloudflare environment variable is intentionally enabled and the Stripe secret is configured. It remains paused by default.
 - Cash-on-delivery order intake.
 - Customer order tracking.
 - Private order dashboard at `/admin.html`.
