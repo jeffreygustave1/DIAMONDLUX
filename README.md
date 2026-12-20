@@ -51,7 +51,7 @@ Its signing secret is stored in Cloudflare as `STRIPE_WEBHOOK_SECRET`. Never put
 - Displayed prices are starter prices and must be approved before taking real orders.
 - Product photographs are representative Pexels stock photos, not verified photos of DiamondLux inventory. Final product photography and actual stock must be supplied or approved.
 - No inventory synchronization, customer accounts, automated email receipts, or shipping-label integration yet.
-- Card payments are configured against a live merchant account. Do not advertise card checkout until the live secret key is installed and a real end-to-end test payment/refund is completed.
+- Card checkout remains disabled by default. Do not enable it or advertise card payments until the merchant configuration, approved catalog, and payment/refund flow have been reviewed.
 
 ## Deployment
 
