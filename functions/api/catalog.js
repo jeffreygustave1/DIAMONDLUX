@@ -1,4 +1,4 @@
-const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","access-control-allow-origin":new URL("https://diamondlux.pages.dev").origin,"vary":"Origin"}});
+const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 export async function onRequestGet({env}) {
   if(!env.DB) return reply({error:"Catalog availability is temporarily unavailable."},503);
   try {
