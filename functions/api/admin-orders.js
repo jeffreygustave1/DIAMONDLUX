@@ -13,7 +13,7 @@ export async function onRequestPatch({request,env}){
     const b=await request.json(), id=String(b.id||"");
     const orderStatus=String(b.orderStatus||""), paymentStatus=String(b.paymentStatus||"");
     const validOrder=["received","confirmed","processing","shipped","delivered","cancelled"];
-    const validPayment=["pending","paid","refunded"];
+    const validPayment=["pending","paid","failed","refunded"];
     if(!/^DL-[A-F0-9]{10}$/.test(id)||!validOrder.includes(orderStatus)||!validPayment.includes(paymentStatus)) return reply({error:"Invalid order update."},400);
     const result=await env.DB.prepare("UPDATE orders SET order_status=?,payment_status=? WHERE id=?").bind(orderStatus,paymentStatus,id).run();
     if(!result.meta?.changes) return reply({error:"Order not found."},404);
