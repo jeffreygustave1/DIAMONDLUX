@@ -51,7 +51,7 @@ $("openBag").onclick=openBag;$("footerBag").onclick=e=>{e.preventDefault();openB
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".product").forEach(p=>p.style.display=b.dataset.filter==="all"||p.dataset.category===b.dataset.filter?"":"none")});
 $("year").textContent=new Date().getFullYear();persist();
 </script>
-<script src="https://diamondbot.pages.dev/diamond-identity.js?v=diamond-id-20261222-3" data-client-id="QJABHzWBTzeyHTSd4aXgZ0uLcJXSNS3h" data-button-id="diamondIdButton" data-status-id="diamondIdStatus"></script>
+<script src="https://diamondbot.pages.dev/diamond-identity.js?v=diamond-id-20261222-4" data-client-id="QJABHzWBTzeyHTSd4aXgZ0uLcJXSNS3h" data-button-id="diamondIdButton" data-status-id="diamondIdStatus"></script>
 <script>
 (()=>{const out=document.getElementById('diamondIdSignOut'),status=document.getElementById('diamondIdStatus');const refresh=()=>{if(out)out.hidden=!window.DiamondIdentity?.isSignedIn()};out?.addEventListener('click',()=>window.DiamondIdentity?.signOut());window.addEventListener('diamond:authenticated',e=>{if(status)status.textContent='@'+e.detail.diamondId;refresh()});window.addEventListener('diamond:signedout',()=>{if(status)status.textContent='';refresh()});window.addEventListener('diamond:identity-clicked',e=>{if(status)status.textContent='DIAMOND ID @'+e.detail.diamondId});const saved=window.DiamondIdentity?.getIdentity();if(saved&&status)status.textContent='@'+saved.diamondId;refresh()})();
 </script>
