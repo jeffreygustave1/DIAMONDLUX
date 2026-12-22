@@ -44,5 +44,6 @@ jobs:
             echo "No generated asset changes."
           else
             git commit -m "Add site-specific animated diamond GIF"
+            git pull --rebase origin main
             git push origin "HEAD:main"
           fi
