@@ -8,6 +8,9 @@ on:
       - "scripts/build_diamond_gif.py"
       - "scripts/build_tab_favicon.py"
   workflow_dispatch:
+concurrency:
+  group: diamondlux-gif-build-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
