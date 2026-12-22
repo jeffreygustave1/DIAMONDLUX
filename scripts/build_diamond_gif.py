@@ -55,3 +55,5 @@ check = Image.open(OUTPUT)
 if getattr(check, "n_frames", 1) != len(frames):
     raise SystemExit("Frame-count verification failed")
 print(f"Created {OUTPUT}: {len(frames)} frames, colorway={COLORWAY}")
+
+# Source asset is the original 44-frame Diamond Lounge crystal GIF.
