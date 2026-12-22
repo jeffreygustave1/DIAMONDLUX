@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "DiamondLux",
+  "short_name": "DiamondLux",
+  "description": "The Art of Refined Style",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f5",
+  "theme_color": "#fbf8f5",
+  "icons": [
+    {"src": "/diamondlux-home-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
