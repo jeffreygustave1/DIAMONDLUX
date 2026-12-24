@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf8f5">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10100f">
 <title>DiamondLux | The Art of Refined Style</title>
 <meta name="description" content="DiamondLux is DIAMOND's fashion and shopping destination, featuring refined wardrobe essentials, tailoring and accessories.">
 <style>
@@ -34,6 +34,29 @@
 .account-button:focus-visible,.account-item:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
 @media(max-width:620px){.header-brand{gap:7px;font-size:clamp(16px,4.6vw,19px);letter-spacing:.19em}.header-brand small{font-size:7px;letter-spacing:.21em}.lux-crystal{width:42px;height:42px}.header-actions{gap:8px}.header-actions .account-button{width:50px;height:50px}.account-avatar svg{width:32px;height:32px}.account-menu{width:min(282px,90vw);top:calc(100% + 9px)}}
 
+
+/* Lux appearance uses the existing rose/champagne identity, with dark first visit. */
+html:not([data-theme="light"]){color-scheme:dark;--rose:#d2a89a;--rose2:#e2b9ad;--ink:#eee6e0;--muted:#bfaea7;--line:#493d39;--paper:#10100f;--white:#191715}
+html:not([data-theme="light"]) header{background:#171413ed}
+html:not([data-theme="light"]) :is(.announcement,.footer){background:#191615;color:#eee6e0}
+html:not([data-theme="light"]) :is(.header-actions a,.filters button,.story p,.checkout-form label,.notice,.remove,.close){color:var(--muted)}
+html:not([data-theme="light"]) :is(.product,.story,.service){background:#191715;border-color:var(--line)}
+html:not([data-theme="light"]) :is(.hero-image,.product-image,.cart-item img){background:#211d1a}
+html:not([data-theme="light"]) :is(.hero-note,.product-tag){background:#1d1917e8;color:var(--rose)}
+html:not([data-theme="light"]) :is(.price,.product-title,.select-size,.total-line){color:var(--ink)}
+html:not([data-theme="light"]) :is(.select-size,.checkout-form input,.checkout-form select,.checkout-form textarea,.qty button){background:#211d1a;color:var(--ink);border-color:var(--line)}
+html:not([data-theme="light"]) :is(.checkout-form input,.checkout-form textarea)::placeholder{color:var(--muted)}
+html:not([data-theme="light"]) :is(.payment-note,.account-avatar){background:#29211e;color:var(--rose2)}
+html:not([data-theme="light"]) .header-actions .account-button{background:#29211e;color:var(--rose2)}
+html:not([data-theme="light"]) .header-actions .account-item:hover{background:#332824}
+html:not([data-theme="light"]) .header-actions .account-signin{color:var(--rose2)!important}
+html:not([data-theme="light"]) .primary{background:transparent;color:var(--rose2);border:1px solid var(--line);box-shadow:var(--diamond-glass-button-edge,none)}
+html:not([data-theme="light"]) .primary:hover{background:rgba(210,168,154,.12)}
+html:not([data-theme="light"]) .bag-count{color:#171310;background:var(--rose)}
+.account-appearance{display:grid;gap:7px;padding:12px 13px;border-top:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink)}
+.account-appearance select{min-height:36px;padding:8px 10px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--rose2);cursor:pointer}
+.account-appearance select:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+
 </style>
 
 
@@ -46,6 +69,7 @@
 <meta property="og:url" content="https://diamondlux.pages.dev/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://diamondlux.pages.dev/#website","name":"DiamondLux","url":"https://diamondlux.pages.dev/","description":"DiamondLux is DIAMOND's fashion and shopping destination, featuring refined wardrobe essentials, tailoring and accessories.","publisher":{"@id":"https://diamondofficial.pages.dev/#organization"}},{"@type":"Organization","@id":"https://diamondofficial.pages.dev/#organization","name":"DIAMOND","url":"https://diamondofficial.pages.dev/","description":"DIAMOND develops connected digital products across AI, identity, search, communication, developer infrastructure and commerce."}]}</script>
 <script defer src="https://diamondchat.pages.dev/diamond-favicon.js?v=20261224.1" data-diamond-favicon="/diamond-favicon-frames.json?v=20261224.1"></script>
+<script src="https://diamondchat.pages.dev/diamond-appearance.js?v=20261224.1" data-diamond-appearance-key="diamondlux-theme"></script>
 </head>
 <body>
 <div class="announcement">Complimentary shipping on orders over $150 · A considered wardrobe, delivered</div>
@@ -55,7 +79,7 @@
 <div id="accountMenu" class="account-menu" aria-label="Profile options" hidden><div class="account-summary"><strong id="accountName">Your profile</strong><small id="accountHandle">Sign in to your DIAMOND account</small></div>
 <button class="account-item" id="openBag" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Shopping Bag</span><span class="bag-count" id="bagCount">0</span></button>
 <button class="account-item account-signin" id="diamondIdButton" type="button">Continue with DIAMOND</button><button class="account-item account-signout" id="diamondIdSignOut" type="button" hidden>Sign out</button>
-<span class="diamond-id-status" id="diamondIdStatus" role="status" aria-live="polite"></span></div>
+<label class="account-appearance">Appearance<select id="luxAppearance" aria-label="Appearance"><option value="dark">Dark</option><option value="light">White</option><option value="auto">Automatic</option></select></label><span class="diamond-id-status" id="diamondIdStatus" role="status" aria-live="polite"></span></div>
 </div></nav></header><div class="account-screen" id="accountScreen" aria-hidden="true" hidden></div>
 <main><section class="hero"><div><div class="eyebrow">A considered wardrobe</div><h1>Quiet luxury.<br>Lasting presence.</h1><p>Elevated essentials for the moments that matter. Thoughtful details, clean silhouettes, and a polished finish from workdays to special occasions.</p><a class="primary" href="#collection">Explore the collection <span>↗</span></a></div><div class="hero-image"><img src="https://images.pexels.com/photos/17897806/pexels-photo-17897806/free-photo-of-men-in-suits.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Tailored suits in a clean studio setting" fetchpriority="high"><div class="hero-note">Made to move with you.</div></div></section>
 <div class="ticker">REFINED ESSENTIALS &nbsp; · &nbsp; EVERYDAY ELEGANCE &nbsp; · &nbsp; DIAMONDLUX</div>
@@ -129,4 +153,5 @@ $("year").textContent=new Date().getFullYear();persist();
  if(status.dataset.state==="error"&&status.textContent)setAccountMenu(true);
 })();
 </script>
+<script>(()=>{const select=document.getElementById("luxAppearance");const update=()=>{select.value=window.DiamondAppearance?.get()||"dark";const dark=document.documentElement.dataset.theme!=="light";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#10100f":"#fbf8f5");};select.addEventListener("change",()=>window.DiamondAppearance?.set(select.value));window.addEventListener("diamondappearancechange",update);update()})();</script>
 </body></html>
