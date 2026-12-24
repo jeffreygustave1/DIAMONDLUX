@@ -1,0 +1,21 @@
+name: DiamondLux storefront header
+on:
+  push:
+    branches: [main]
+    paths: ['index.html','scripts/test_storefront_header.mjs','.github/workflows/storefront-header.yml','diamondlux-tab.gif']
+  pull_request:
+    paths: ['index.html','scripts/test_storefront_header.mjs','.github/workflows/storefront-header.yml','diamondlux-tab.gif']
+permissions:
+  contents: read
+jobs:
+  profile-and-cart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/test_storefront_header.mjs
