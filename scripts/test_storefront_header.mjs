@@ -7,6 +7,23 @@ const root = new URL('../', import.meta.url);
 const pageSource = await readFile(new URL('index.html', root));
 const gif = await readFile(new URL('diamondlux-tab.gif', root));
 assert.equal(gif.subarray(0, 3).toString(), 'GIF');
+// Count real GIF image descriptors, skipping color tables and encoded data blocks.
+function imageFrameCount(bytes) {
+ let cursor=13,count=0;
+ if(bytes[10]&128)cursor+=3*(2**((bytes[10]&7)+1));
+ const skipBlocks=()=>{let n;while((n=bytes[cursor++])>0)cursor+=n};
+ while(cursor<bytes.length){
+  const marker=bytes[cursor++];
+  if(marker===0x3b)break;
+  if(marker===0x21){cursor++;skipBlocks();continue;}
+  if(marker!==0x2c)throw new Error('Unexpected GIF block');
+  cursor+=8;const flags=bytes[cursor++];
+  if(flags&128)cursor+=3*(2**((flags&7)+1));
+  cursor++;skipBlocks();count++;
+ }
+ return count;
+}
+assert(imageFrameCount(gif)>1,'DiamondLux mark must remain animated');
 const server = http.createServer((req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   if (path === '/') { res.setHeader('content-type', 'text/html'); res.end(pageSource); }
@@ -48,6 +65,8 @@ try {
     const sizes=await page.evaluate(()=>{const pick=s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}};return {profile:pick('#accountButton'),brand:pick('.header-brand'),logo:pick('.lux-crystal img'),count:document.querySelector('.lux-crystal img').naturalWidth}});
     assert(sizes.profile.width>=48 && sizes.profile.height>=48);
     assert(sizes.logo.width>=40 && sizes.count>0);
+    const filter=await page.locator('.lux-crystal img').evaluate(el=>getComputedStyle(el).filter);
+    assert(filter.includes('saturate(0.52)')&&filter.includes('contrast(1.02)')&&filter.includes('brightness(1.2)'), 'Soft rose-gold detail filter absent: '+filter);
     assert(sizes.brand.right<=sizes.profile.left && sizes.profile.right<=width);
     await button.click();
     assert(await menu.isVisible());assert.equal(await button.getAttribute('aria-expanded'),'true');
