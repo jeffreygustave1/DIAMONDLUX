@@ -1,0 +1,21 @@
+name: DiamondLux gallery and bag smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tests/gallery-bag.mjs"
+      - ".github/workflows/gallery-bag.yml"
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/gallery-bag.mjs
