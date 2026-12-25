@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://diamondcloud.pages.dev">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10100f">
 <title>DiamondLux | The Art of Refined Style</title>
 <meta name="description" content="DiamondLux is DIAMOND's fashion and shopping destination, featuring refined wardrobe essentials, tailoring and accessories.">
@@ -157,7 +158,7 @@ $("openBag").onclick=openBag;$("footerBag").onclick=e=>{e.preventDefault();openB
 const collectionFilters=new Set(["all","menswear","womenswear","accessories"]);const collectionFilterKey="diamondlux-collection-filter";function setCollectionFilter(value,remember=false){const filter=collectionFilters.has(value)?value:"all";document.querySelectorAll("[data-filter]").forEach(x=>{const selected=x.dataset.filter===filter;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected))});document.querySelectorAll(".product").forEach(p=>p.style.display=filter==="all"||p.dataset.category===filter?"":"none");if(remember){try{localStorage.setItem(collectionFilterKey,filter)}catch{}}}let collectionFilter="all";try{collectionFilter=localStorage.getItem(collectionFilterKey)||"all"}catch{}setCollectionFilter(collectionFilter);document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>setCollectionFilter(b.dataset.filter,true));document.querySelectorAll("[data-edit-filter]").forEach(b=>b.onclick=()=>{setCollectionFilter(b.dataset.editFilter,true);$("products").scrollIntoView({block:"start"})});
 $("year").textContent=new Date().getFullYear();persist();
 </script>
-<script src="https://diamondbot.pages.dev/diamond-identity.js?v=diamond-id-20261222-4" data-client-id="QJABHzWBTzeyHTSd4aXgZ0uLcJXSNS3h" data-button-id="diamondIdButton" data-status-id="diamondIdStatus"></script>
+<script src="https://diamondcloud.pages.dev/diamond-identity.js?v=cloud-1" data-client-id="QJABHzWBTzeyHTSd4aXgZ0uLcJXSNS3h" data-button-id="diamondIdButton" data-status-id="diamondIdStatus"></script>
 <script>
 (()=>{
  const button=$("accountButton"),signin=$("diamondIdButton"),out=$("diamondIdSignOut"),photo=$("profilePhoto"),initials=$("profileInitials"),guestIcon=$("profileGuestIcon"),status=$("diamondIdStatus");
