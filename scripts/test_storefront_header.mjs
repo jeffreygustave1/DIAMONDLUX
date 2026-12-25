@@ -37,18 +37,19 @@ const fakeSDK = `(() => {
  const b=document.getElementById('diamondIdButton');
  window.fixtureSignInClicks=0;
  const dispatch=()=>window.dispatchEvent(new CustomEvent('diamond:authenticated'));
- window.setFixtureIdentity=value=>{identity=value;dispatch()};
+ window.setFixtureIdentity=value=>{identity=value;document.getElementById('diamondIdStatus').textContent='Connected as @'+value.diamondId+'. Verify your DIAMOND account to enable member features.';dispatch()};
  window.DiamondIdentity={getIdentity:()=>identity,isSignedIn:()=>!!identity,
  signIn:()=>window.fixtureSignInClicks++,
  signOut:()=>{identity=null;window.dispatchEvent(new CustomEvent('diamond:signedout'))}};
  b.addEventListener('click',()=>window.DiamondIdentity.signIn());
 })();`;
 const pixel = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#a87569"/></svg>';
-const browser = await chromium.launch({headless:true});
+const browser = await chromium.launch({headless:true,...(process.env.LUX_TEST_CHROMIUM?{executablePath:process.env.LUX_TEST_CHROMIUM,args:["--disable-gpu"]}:{})});
 try {
   for (const width of [320,390,1280]) {
     const ctx=await browser.newContext({viewport:{width,height:800}});
-    await ctx.route('https://diamondbot.pages.dev/diamond-identity.js*', route=>route.fulfill({contentType:'application/javascript',body:fakeSDK}));
+    await ctx.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
+    await ctx.route('https://diamondcloud.pages.dev/diamond-identity.js*', route=>route.fulfill({contentType:'application/javascript',body:fakeSDK}));
     await ctx.route('https://diamondchat.pages.dev/diamond-gif-fit.css*', route=>route.fulfill({contentType:'text/css',body:''}));
     await ctx.route('https://images.pexels.com/**',route=>route.fulfill({contentType:'image/svg+xml',body:pixel}));
     await ctx.route('https://images.example.test/avatar.svg',route=>route.fulfill({contentType:'image/svg+xml',body:pixel}));
@@ -81,6 +82,7 @@ try {
     assert(!(await menu.isVisible()));
     await page.locator('[data-id="suit"] select').selectOption('M');
     await page.locator('[data-add="suit"]').click();
+    await page.locator('#closeBag').click();
     await page.evaluate(()=>window.scrollTo(0,0));
     await button.click();assert.equal(await page.locator('#bagCount').innerText(),'1');
     await page.locator('#openBag').click();
@@ -96,6 +98,15 @@ try {
     await page.locator('#profilePhoto').waitFor({state:'visible'});
     assert(!(await page.locator('#profileGuestIcon').isVisible()));
     assert.equal(await page.locator('#accountName').innerText(),'Fixture Member');
+    assert.equal(await page.locator('#accountHandle').innerText(),'fixture@Diamond.com');
+    assert.match(await page.locator('#diamondIdStatus').innerText(),/^Connected as fixture@Diamond\.com\. Verify/);
+    assert.equal(await page.evaluate(()=>window.DiamondIdentity.getIdentity().diamondId),'fixture');
+    await page.evaluate(()=>window.setFixtureIdentity({diamondId:'fixture',name:'fixture',expiresAt:Date.now()+60000}));
+    assert.equal(await page.locator('#accountName').innerText(),'fixture@Diamond.com');
+    assert.equal(await button.getAttribute('aria-label'),'Open profile menu for fixture@Diamond.com');
+    await page.evaluate(()=>window.setFixtureIdentity({diamondId:'fixture@diamond.com',name:'fixture@diamond.com',expiresAt:Date.now()+60000}));
+    assert.equal(await page.locator('#accountHandle').innerText(),'fixture@Diamond.com');
+    assert.equal(await page.evaluate(()=>window.DiamondIdentity.getIdentity().diamondId),'fixture@diamond.com');
     assert(await page.locator('#diamondIdSignOut').isVisible());assert(!(await page.locator('#diamondIdButton').isVisible()));
     await page.evaluate(()=>window.setFixtureIdentity({diamondId:'fixture',name:'Fixture Member',picture:'https://images.example.test/broken.svg',expiresAt:Date.now()+60000}));
     await page.locator('#profileInitials').waitFor({state:'visible'});

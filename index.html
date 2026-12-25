@@ -163,6 +163,12 @@ $("year").textContent=new Date().getFullYear();persist();
 (()=>{
  const button=$("accountButton"),signin=$("diamondIdButton"),out=$("diamondIdSignOut"),photo=$("profilePhoto"),initials=$("profileInitials"),guestIcon=$("profileGuestIcon"),status=$("diamondIdStatus");
  let photoUrl="",expiryTimer;
+ // Display-only fallback for the Cloud SDK's immutable short DIAMOND ID.
+ // Never change session claims, identity handles, or real recovery email addresses.
+ const formatMemberId=value=>{
+  const raw=String(value??"").trim(),short=raw.replace(/^@/,"").replace(/@diamond\.com$/i,"");
+  return /^[A-Za-z0-9._-]{3,32}$/.test(short)?short+"@Diamond.com":raw;
+ };
  const fallback=()=>{photo.hidden=true;guestIcon.hidden=Boolean(initials.textContent);initials.hidden=!initials.textContent};
  photo.addEventListener("error",()=>{if(photo.getAttribute("src")===photoUrl)fallback()});
  photo.addEventListener("load",()=>{if(photoUrl&&photo.getAttribute("src")===photoUrl&&photo.naturalWidth){photo.hidden=false;guestIcon.hidden=true;initials.hidden=true}});
@@ -172,9 +178,17 @@ $("year").textContent=new Date().getFullYear();persist();
   const identity=candidate&&candidate.diamondId&&Number(candidate.expiresAt)>Date.now()?candidate:null;
   if(candidate&&!identity){window.DiamondIdentity?.signOut();return}
   signin.hidden=Boolean(identity);out.hidden=!identity;
-  $("accountName").textContent=identity?String(identity.name||identity.diamondId):"Your profile";
-  $("accountHandle").textContent=identity?"@"+identity.diamondId:"Sign in to your DIAMOND account";
-  button.setAttribute("aria-label",identity?"Open profile menu for "+String(identity.name||identity.diamondId):"Open profile menu");
+  const displayedId=identity?formatMemberId(identity.diamondId):"";
+  const displayName=identity?String(identity.name&&identity.name!==identity.diamondId?identity.name:displayedId):"Your profile";
+  $("accountName").textContent=displayName;
+  $("accountHandle").textContent=identity?displayedId:"Sign in to your DIAMOND account";
+  button.setAttribute("aria-label",identity?"Open profile menu for "+displayName:"Open profile menu");
+  // Older cached SDKs report a short handle in the success notice. Preserve its
+  // verification guidance and any error text; only replace the exact old label.
+  if(identity&&status.dataset.state!=="error"){
+   const legacy="Connected as @"+identity.diamondId;
+   if(status.textContent===legacy||status.textContent.startsWith(legacy+". "))status.textContent=displayedId?status.textContent.replace(legacy,"Connected as "+displayedId):status.textContent;
+  }
   initials.textContent=identity?String(identity.name||identity.diamondId).trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]||"").join("").toUpperCase():"";
   photoUrl="";
   if(identity?.picture){try{const url=new URL(identity.picture,location.origin);if(url.protocol==="https:")photoUrl=url.href}catch{}}
